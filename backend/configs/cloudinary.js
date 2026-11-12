@@ -14,9 +14,11 @@ const uploadOnCloudinary = async(filePath)=>{
        fs.unlinkSync(filePath)
        return uploadResult.secure_url
     } catch (error) {
-        fs.unlinkSync(filePath)
-        console.log(error);
-        
+        if(fs.existsSync(filePath)){
+            fs.unlinkSync(filePath)
+        }
+        console.error("Cloudinary upload error:", error);
+        throw error;
     }
 }
 export default uploadOnCloudinary

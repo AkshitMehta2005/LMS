@@ -27,7 +27,11 @@ import SearchWithAi from './pages/SearchWithAi'
 import getAllReviews from './customHooks/getAllReviews'
 
 // export const serverUrl = "https://lms-lwn1.onrender.com"
+<<<<<<< HEAD
 export const serverUrl = "http://localhost:5000"
+=======
+export const serverUrl = "http://localhost:8000"
+>>>>>>> 33fcccf (Updated LMS)
 
 function App() {
   

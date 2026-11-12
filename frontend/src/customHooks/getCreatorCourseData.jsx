@@ -11,6 +11,7 @@ const getCreatorCourseData = () => {
   return (
     useEffect(()=>{
     const getCreatorData = async () => {
+      if (!userData || userData.role !== "educator") return;
       try {
         const result = await axios.get(serverUrl + "/api/course/getcreatorcourses" , {withCredentials:true})
         
@@ -21,7 +22,6 @@ const getCreatorCourseData = () => {
         
       } catch (error) {
         console.log(error)
-        toast.error(error.response.data.message)
       }
       
     }

@@ -12,18 +12,23 @@ import reviewRouter from "./routes/reviewRoute.js"
 dotenv.config({ override: true })
 
 let port = process.env.PORT
-let app = express()
+let app = express() 
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
     // origin:"https://lms-1-sx7k.onrender.com",
+<<<<<<< HEAD
     origin: "http://localhost:5173",
     credentials: true
+=======
+    origin:"http://localhost:5173",
+    credentials:true
+>>>>>>> 33fcccf (Updated LMS)
 }))
 app.use("/api/auth", authRouter)
 app.use("/api/user", userRouter)
 app.use("/api/course", courseRouter)
-app.use("/api/payment", paymentRouter)
+app.use("/api/payment", paymentRouter)  
 app.use("/api/ai", aiRouter)
 app.use("/api/review", reviewRouter)
 

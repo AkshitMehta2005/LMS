@@ -5,7 +5,7 @@ import dotenv from "dotenv"
 dotenv.config()
 const razorpayInstance = new razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_SECRET,
+    key_secret: process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_SECRET,
 })
 
 export const createOrder = async (req, res) => {
@@ -22,7 +22,10 @@ export const createOrder = async (req, res) => {
     };
 
     const order = await razorpayInstance.orders.create(options);
-    return res.status(200).json(order);
+    return res.status(200).json({
+      ...order,
+      razorpay_key_id: process.env.RAZORPAY_KEY_ID
+    });
   } catch (err) {
     console.log(err)
     return res.status(500).json({ message: `Order creation failed ${err}` });

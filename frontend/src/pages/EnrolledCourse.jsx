@@ -1,14 +1,30 @@
-import React  from 'react'
+import React, { useEffect }  from 'react'
 
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { useNavigate } from 'react-router-dom';
 import { FaArrowLeftLong } from "react-icons/fa6";
+import axios from 'axios';
+import { serverUrl } from '../App';
+import { setUserData } from '../redux/userSlice';
 
 function EnrolledCourse() {
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const { userData } = useSelector((state) => state.user);
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      try {
+        const result = await axios.get(serverUrl + "/api/user/currentuser", { withCredentials: true });
+        dispatch(setUserData(result.data));
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchCurrentUser();
+  }, [dispatch]);
 
      
    
@@ -23,14 +39,15 @@ function EnrolledCourse() {
         My Enrolled Courses
       </h1>
 
-      {userData.enrolledCourses.length === 0 ? (
+      {!userData?.enrolledCourses || userData.enrolledCourses.length === 0 ? (
         <p className="text-gray-500 text-center w-full">You haven’t enrolled in any course yet.</p>
       ) : (
         <div className="flex items-center justify-center flex-wrap gap-[30px]">
           {userData.enrolledCourses.map((course) => (
+            typeof course === 'object' && course !== null && course._id ? (
             <div
               key={course._id}
-              className="bg-white rounded-2xl shadow-md overflow-hidden border"
+              className="bg-white rounded-2xl shadow-md overflow-hidden border w-[300px]"
             >
               <img
                 src={course.thumbnail}
@@ -44,6 +61,7 @@ function EnrolledCourse() {
                 <h1 className='px-[10px] text-center  py-[10px] border-2  bg-black border-black text-white  rounded-[10px] text-[15px] font-light flex items-center justify-center gap-2 cursor-pointer mt-[10px] hover:bg-gray-600' onClick={()=>navigate(`/viewlecture/${course._id}`)}>Watch Now</h1>
               </div>
             </div>
+            ) : null
           ))}
         </div>
       )}

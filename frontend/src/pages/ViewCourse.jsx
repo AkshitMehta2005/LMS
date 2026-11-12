@@ -139,7 +139,7 @@ const handleEnroll = async (courseId, userId) => {
     console.log(orderData)
 
     const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID, // from .env
+      key: orderData.data.razorpay_key_id || import.meta.env.VITE_RAZORPAY_KEY_ID, // from backend order response or .env
       amount: orderData.data.amount,
       currency: "INR",
       name: "Virtual Courses",
@@ -154,7 +154,14 @@ const handleEnroll = async (courseId, userId) => {
   userId
 }, { withCredentials: true });
     
-setIsEnrolled(true)
+    setIsEnrolled(true)
+    // Refetch current user to update enrolledCourses in Redux immediately
+    try {
+      const userRes = await axios.get(serverUrl + "/api/user/currentuser", { withCredentials: true });
+      dispatch(setUserData(userRes.data));
+    } catch (e) {
+      console.log(e);
+    }
     toast.success(verifyRes.data.message);
   } catch (verifyError) {
     toast.error("Payment verification failed.");
