@@ -1,0 +1,12 @@
+PORT=8000
+MONGODB_URL=mongodb+srv://akshitcontact007_db_user:o6b2sChPXnmMR4BY@cluster0.28yp54x.mongodb.net/LMS?retryWrites=true&w=majority
+JWT_SECRET=super_secret_jwt_key_lms_2026_!@#
+RAZORPAY_KEY_ID=rzp_test_TzFVslmjuBtaBU
+RAZORPAY_KEY_SECRET=TFagazW2Qf6XGFbQlz5cW4zX
+RAZORPAY_SECRET=TFagazW2Qf6XGFbQlz5cW4zX
+CLOUDINARY_CLOUD_NAME=ded3wyp3r
+CLOUDINARY_API_KEY=399235472118269
+CLOUDINARY_API_SECRET=Aww5dhJe4pt6iLq8fK9aTbdEcXY
+EMAIL=test@gmail.com
+EMAIL_PASS=samplepassword
+GEMINI_API_KEY=AQ.Ab8RN6JIQz6EnWS7zrGkco9Lo3TPtyF2mrvJKh05bnnoM8LyRw
